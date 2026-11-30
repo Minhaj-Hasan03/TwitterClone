@@ -13,11 +13,12 @@ namespace TwitterClone.Domain.Constants
         public const string Admin = "Admin";
         public const string Moderator = "Moderator";
         public const string User = "User";
+        public const string SuperAdmin = "SuperAdmin";
 
     }
 
 
-    public static class PermissionName
+    public static class PermissionNames
     {
 
         public const string ClaimType = "permission";

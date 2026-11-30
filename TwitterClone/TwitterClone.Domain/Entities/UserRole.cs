@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace TwitterClone.Domain.Entities
 {
-    public class UserRole
+    public class UserRole : BaseEnitiies
     {
+        public UserRole(Guid id) : base(id) { }
         public Guid UserId { get; set; }
         public User User { get; set; } = null;
 

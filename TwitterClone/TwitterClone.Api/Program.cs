@@ -4,9 +4,11 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using TwitterClone.Api.Data;
 using TwitterClone.Application;
 using TwitterClone.Application.Interfaces;
 using TwitterClone.Application.Services;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Infrastructure;
 using TwitterClone.Infrastructure.Authentication;
 using TwitterClone.Infrastructure.Persistence;
@@ -51,7 +53,8 @@ builder.Services
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key)),
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromSeconds(30),
-            NameClaimType = JwtRegisteredClaimNames.Email
+            NameClaimType = JwtRegisteredClaimNames.Email,
+            RoleClaimType = RoleNames.ClaimType
         };
     });
 
@@ -84,6 +87,10 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
     await scope.ServiceProvider.GetRequiredService<TwitterCloneDbContext>().Database.MigrateAsync();
 }
 
+
+SuperAdminSeeder.Seed(
+    app.Services,
+    app.Configuration.GetSection(SuperAdminSettings.SectionName).Get<SuperAdminSettings>());
 
 
 app.UseHttpsRedirection();

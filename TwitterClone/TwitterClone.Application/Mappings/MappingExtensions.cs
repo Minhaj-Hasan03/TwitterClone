@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TwitterClone.Application.Dtos;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Domain.Entities;
 
 namespace TwitterClone.Application.Mappings
@@ -12,6 +13,20 @@ namespace TwitterClone.Application.Mappings
     {
         public static UserDto ToDto(this User user)
         {
+            var userRoles = user.UserRoles ?? new List<UserRole>();
+            var roles = userRoles.Select(ur => ur.Role.Name).ToList();
+
+            var permissions = roles.Contains(RoleNames.SuperAdmin)
+                // The super admin always has every permission, even ones added later.
+                ? PermissionNames.All.ToList()
+                // Two roles can share a permission, so remove duplicates.
+                : userRoles
+                    .SelectMany(ur => ur.Role.RolePermissions)
+                    .Select(rp => rp.Permission.Name)
+                    .Distinct()
+                    .ToList();
+
+
             return new UserDto
             {
                 Id = user.Id,
@@ -24,6 +39,21 @@ namespace TwitterClone.Application.Mappings
                 UserName = user.UserName,
                 Bio = user.Bio,
                 AvatarUrl = user.AvatarUrl,
+                Roles = roles,
+                Permissions = permissions
+            };
+        }
+
+        public static RoleDto ToDto(this Role role)
+        {
+            return new RoleDto
+            {
+                Id = role.Id,
+                Name = role.Name,
+                Permissions = role.Name == RoleNames.SuperAdmin
+                    ? PermissionNames.All.ToList()
+                    : role.RolePermissions.Select(rp => rp.Permission.Name).ToList(),
+                Assignable = role.Name != RoleNames.SuperAdmin,
             };
         }
 

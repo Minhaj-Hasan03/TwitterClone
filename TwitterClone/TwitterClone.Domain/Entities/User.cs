@@ -21,7 +21,7 @@ namespace TwitterClone.Domain.Entities
         private string _passwordHash;
 
 
-        public List<UserRole> UserRoles { get; set; } 
+        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
 
         public string FirstName
@@ -43,8 +43,8 @@ namespace TwitterClone.Domain.Entities
         }
 
 
-        public string UserName { get; set; }
-        public string Bio { get; set; }
+        public string? UserName { get; set; }
+        public string? Bio { get; set; }
         public string? AvatarUrl { get; set; }
 
         public string? PhoneNumber
