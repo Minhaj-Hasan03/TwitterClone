@@ -16,6 +16,9 @@ namespace TwitterClone.Application.Dtos
         public DateTime CreatedAt { get; set; }
         public DateTime? ModifiedAt { get; set; }
 
+        public List<string> Roles { get; set; } = new List<string>();
+        public List<string> Permissions { get; set; } = new List<string>();
+
         public string UserName { get; set; } = string.Empty;
         public string Bio { get; set; } = string.Empty;
         public string? AvatarUrl { get; set; }
